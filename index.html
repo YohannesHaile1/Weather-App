@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar">
+      <h2>Recent Searches</h2>
+      <ul id="recent-cities"></ul>
+      <button id="clear-history">Clear History</button>
+      <button id="geolocate">Use My Location</button>
+      <button id="toggle-theme">Toggle Theme</button>
+    </div>
+
+    <div class="container">
+      <div class="weather-card">
+        <h1>Weather</h1>
+        <div class="search">
+          <input type="text" id="city-input" placeholder="Enter city name" />
+          <button id="fetch-weather">Get Weather</button>
+          <button id="unit-toggle">°F/°C</button>
+        </div>
+
+        <div id="weather-info" class="hidden">
+          <h2 id="city-name"></h2>
+          <div class="weather-details">
+            <img id="weather-icon" src="" alt="Weather Icon" />
+            <div>
+              <p id="temperature"></p>
+              <p id="description"></p>
+            </div>
+          </div>
+
+          <div id="more-details" class="info-grid">
+            <div><strong>💨 Wind:</strong> <span id="wind"></span></div>
+            <div><strong>🌧️ Precipitation:</strong> <span id="precip"></span></div>
+            <div><strong>🌅 Sunrise:</strong> <span id="sunrise"></span></div>
+            <div><strong>🌇 Sunset:</strong> <span id="sunset"></span></div>
+          </div>
+
+          <div id="alerts" class="hidden">
+            <h3>Alerts</h3>
+            <ul id="alert-list"></ul>
+          </div>
+
+          <h3>Hourly Forecast (Next 24 Hours)</h3>
+          <div id="hourly" class="hourly-grid"></div>
+
+          <h3>3-Day Forecast</h3>
+          <div id="forecast" class="forecast-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
