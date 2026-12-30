@@ -7,58 +7,71 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="top">
-    <form id="search-form" class="search">
-      <input type="text" id="city-input" placeholder="Search for a city" aria-label="City name" />
-      <button type="submit" class="primary">Search</button>
-    </form>
-    <div class="tools">
-      <button type="button" id="geolocate">Use My Location</button>
-      <button type="button" id="unit-toggle"></button>
-      <button type="button" id="toggle-theme"></button>
-    </div>
-  </header>
-
-  <nav class="places" aria-label="Saved places">
-    <div id="pinned" class="place-group hidden">
-      <h2>Pinned</h2>
-      <ul id="pinned-cities"></ul>
-    </div>
-    <div id="recent" class="place-group hidden">
-      <h2>Recent</h2>
-      <ul id="recent-cities"></ul>
-      <button type="button" id="clear-history" class="plain">Clear History</button>
-    </div>
-  </nav>
-
-  <p id="status" class="hidden" role="status"></p>
-
   <main>
-    <p id="empty">Search for a city, or use your location, to see its weather.</p>
+    <canvas id="sky-art" aria-hidden="true"></canvas>
+    <div class="sky">
+      <div class="sky-content">
+        <header class="top">
+          <form id="search-form" class="search">
+            <input type="text" id="city-input" placeholder="Search for a city" aria-label="City name"
+              autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" />
+            <button type="submit" class="primary">Search</button>
+            <ul id="suggestions" class="hidden" role="listbox" aria-label="City suggestions"></ul>
+          </form>
+          <div class="tools">
+            <button type="button" id="geolocate">Use My Location</button>
+            <button type="button" id="unit-toggle"></button>
+          </div>
+        </header>
 
-    <div id="weather-info" class="hidden">
-      <div id="alerts" class="hidden">
-        <h2>Weather alerts</h2>
-        <ul id="alert-list"></ul>
+        <nav class="places" aria-label="Saved places">
+          <div id="pinned" class="place-group hidden">
+            <h2>Pinned</h2>
+            <ul id="pinned-cities"></ul>
+          </div>
+          <div id="recent" class="place-group hidden">
+            <h2>Recent</h2>
+            <ul id="recent-cities"></ul>
+            <button type="button" id="clear-history" class="plain">Clear History</button>
+          </div>
+        </nav>
+
+        <p id="status" class="hidden" role="status"></p>
+
+        <p id="empty">Search for a city, or use your location, to see its weather.</p>
+
+        <section id="current" class="hero hidden">
+          <div>
+            <div class="city-heading">
+              <h1 id="city-name"></h1>
+              <button type="button" id="pin-city"></button>
+            </div>
+            <p id="city-region"></p>
+            <div class="now-reading">
+              <p id="temperature"></p>
+              <img id="weather-icon" src="" alt="" />
+            </div>
+            <p class="conditions"><span id="description"></span>, <span id="feels-like"></span></p>
+            <p id="tip"></p>
+          </div>
+          <div id="forecast" class="days" role="group" aria-label="Choose a day"></div>
+        </section>
       </div>
 
-      <section class="hero">
-        <div>
-          <div class="city-heading">
-            <h1 id="city-name"></h1>
-            <button type="button" id="pin-city"></button>
-          </div>
-          <p id="city-region"></p>
-          <div class="now-reading">
-            <p id="temperature"></p>
-            <img id="weather-icon" src="" alt="" />
-          </div>
-          <p class="conditions"><span id="description"></span>, <span id="feels-like"></span></p>
-          <p id="tip"></p>
+      <div class="sky-side">
+        <div id="map" class="map hidden">
+          <div id="map-tiles" role="img"></div>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
         </div>
-        <div id="forecast" class="days" role="group" aria-label="Choose a day"></div>
-      </section>
 
+        <div id="alerts" class="hidden">
+          <h2>Weather Alerts</h2>
+          <ul id="alert-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="weather-info" class="hidden">
       <div id="hours-scroll" class="hours-scroll" tabindex="0" role="region" aria-labelledby="hourly-title">
         <div class="hours-strip">
           <div id="chart" class="chart"></div>
@@ -107,10 +120,12 @@
   </main>
 
   <footer>
-    <p>Weather from <a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer">WeatherAPI.com</a>. Headlines from <a href="https://www.nytimes.com/" target="_blank" rel="noopener noreferrer">The New York Times</a>.</p>
+    <p>Weather from <a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer">WeatherAPI.com</a>. Days 4 to 7 from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Headlines from <a href="https://www.nytimes.com/" target="_blank" rel="noopener noreferrer">The New York Times</a>. City list from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>.</p>
+    <button type="button" id="toggle-motion" class="plain"></button>
   </footer>
 
   <script src="config.js"></script>
+  <script src="effects.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
