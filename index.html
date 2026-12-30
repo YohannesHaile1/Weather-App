@@ -7,57 +7,110 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="layout">
-    <div class="sidebar">
-      <h2>Recent Searches</h2>
-      <ul id="recent-cities"></ul>
-      <button id="clear-history">Clear History</button>
-      <button id="geolocate">Use My Location</button>
-      <button id="toggle-theme">Toggle Theme</button>
+  <header class="top">
+    <form id="search-form" class="search">
+      <input type="text" id="city-input" placeholder="Search for a city" aria-label="City name" />
+      <button type="submit" class="primary">Search</button>
+    </form>
+    <div class="tools">
+      <button type="button" id="geolocate">Use My Location</button>
+      <button type="button" id="unit-toggle"></button>
+      <button type="button" id="toggle-theme"></button>
     </div>
+  </header>
 
-    <div class="container">
-      <div class="weather-card">
-        <h1>Weather</h1>
-        <div class="search">
-          <input type="text" id="city-input" placeholder="Enter city name" />
-          <button id="fetch-weather">Get Weather</button>
-          <button id="unit-toggle">°F/°C</button>
+  <nav class="places" aria-label="Saved places">
+    <div id="pinned" class="place-group hidden">
+      <h2>Pinned</h2>
+      <ul id="pinned-cities"></ul>
+    </div>
+    <div id="recent" class="place-group hidden">
+      <h2>Recent</h2>
+      <ul id="recent-cities"></ul>
+      <button type="button" id="clear-history" class="plain">Clear History</button>
+    </div>
+  </nav>
+
+  <p id="status" class="hidden" role="status"></p>
+
+  <main>
+    <p id="empty">Search for a city, or use your location, to see its weather.</p>
+
+    <div id="weather-info" class="hidden">
+      <div id="alerts" class="hidden">
+        <h2>Weather alerts</h2>
+        <ul id="alert-list"></ul>
+      </div>
+
+      <section class="hero">
+        <div>
+          <div class="city-heading">
+            <h1 id="city-name"></h1>
+            <button type="button" id="pin-city"></button>
+          </div>
+          <p id="city-region"></p>
+          <div class="now-reading">
+            <p id="temperature"></p>
+            <img id="weather-icon" src="" alt="" />
+          </div>
+          <p class="conditions"><span id="description"></span>, <span id="feels-like"></span></p>
+          <p id="tip"></p>
         </div>
+        <div id="forecast" class="days" role="group" aria-label="Choose a day"></div>
+      </section>
 
-        <div id="weather-info" class="hidden">
-          <h2 id="city-name"></h2>
-          <div class="weather-details">
-            <img id="weather-icon" src="" alt="Weather Icon" />
-            <div>
-              <p id="temperature"></p>
-              <p id="description"></p>
-            </div>
-          </div>
-
-          <div id="more-details" class="info-grid">
-            <div><strong>💨 Wind:</strong> <span id="wind"></span></div>
-            <div><strong>🌧️ Precipitation:</strong> <span id="precip"></span></div>
-            <div><strong>🌅 Sunrise:</strong> <span id="sunrise"></span></div>
-            <div><strong>🌇 Sunset:</strong> <span id="sunset"></span></div>
-          </div>
-
-          <div id="alerts" class="hidden">
-            <h3>Alerts</h3>
-            <ul id="alert-list"></ul>
-          </div>
-
-          <h3>Hourly Forecast (Next 24 Hours)</h3>
-          <div id="hourly" class="hourly-grid"></div>
-
-          <h3>3-Day Forecast</h3>
-          <div id="forecast" class="forecast-grid"></div>
+      <div id="hours-scroll" class="hours-scroll" tabindex="0" role="region" aria-labelledby="hourly-title">
+        <div class="hours-strip">
+          <div id="chart" class="chart"></div>
+          <div id="hourly" class="hourly"></div>
         </div>
       </div>
+
+      <section class="ground">
+        <p id="hourly-title"></p>
+
+        <h2>Right now</h2>
+        <dl class="details">
+          <div><dt>Wind</dt><dd id="wind"></dd><dd id="wind-note" class="note"></dd></div>
+          <div><dt>UV index</dt><dd id="uv"></dd><dd id="uv-note" class="note"></dd></div>
+          <div><dt>Humidity</dt><dd id="humidity"></dd><dd id="humidity-note" class="note"></dd></div>
+          <div><dt>Visibility</dt><dd id="visibility"></dd><dd id="cloud-note" class="note"></dd></div>
+          <div><dt>Precipitation</dt><dd id="precip"></dd><dd id="precip-note" class="note"></dd></div>
+          <div><dt>Chance of rain</dt><dd id="rain-chance"></dd><dd class="note">Next 24 hours</dd></div>
+        </dl>
+
+        <h2>Daylight</h2>
+        <div id="daylight-bar" class="daylight"><div id="daylight-sun"></div></div>
+        <div class="daylight-times">
+          <p>Sunrise <strong id="sunrise"></strong></p>
+          <p id="daylight-length"></p>
+          <p>Sunset <strong id="sunset"></strong></p>
+        </div>
+      </section>
     </div>
-  </div>
+
+    <svg id="empty-horizon" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 110 C 200 110 300 20 520 30 S 900 140 1200 70 V 160 H 0 Z" />
+    </svg>
+
+    <section id="news" class="ground news" aria-labelledby="news-title">
+      <div class="news-heading">
+        <h2 id="news-title">News</h2>
+        <div class="news-topics" role="group" aria-label="News topic">
+          <button type="button" data-topic="World">World</button>
+          <button type="button" data-topic="Climate">Climate</button>
+        </div>
+      </div>
+      <p id="news-status" role="status"></p>
+      <ul id="news-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Weather from <a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer">WeatherAPI.com</a>. Headlines from <a href="https://www.nytimes.com/" target="_blank" rel="noopener noreferrer">The New York Times</a>.</p>
+  </footer>
+
   <script src="config.js"></script>
-  <script src="script.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
